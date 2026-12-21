@@ -140,6 +140,10 @@ def draw(cal):
 
 if __name__ == '__main__':
     cal = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else fetch(os.environ['PROFILE_USER'])
+    if not cal['total']:
+        # A private profile hides the numbers from the default token: keep the last picture.
+        print('::warning::GitHub returned 0 contributions, keeping the current village. Is the PROFILE_TOKEN secret set?')
+        sys.exit(0)
     svg, info = draw(cal)
     open('village.svg', 'w').write(svg)
     print(cal['total'], 'contributions,', info['streak'], 'day streak')
