@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 village.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
           PROFILE_USER: ${{ github.repository_owner }}
       - run: |
           git config user.name "github-actions[bot]"
